@@ -1,0 +1,33 @@
+{
+  "status": "published",
+  "version": "0.1.27",
+  "versionCode": 27,
+  "updateMode": "hard",
+  "minSupportedVersionCode": 27,
+  "publishedAt": "2026-12-15T04:14:34.625Z",
+  "assets": [
+    {
+      "abi": "arm-universal",
+      "architectures": [
+        "arm64-v8a",
+        "armeabi-v7a"
+      ],
+      "tag": "v0.1.31",
+      "url": "https://github.com/roseforljh/SimpleNet-website/releases/download/v0.1.31/SimpleNet-0.1.27-arm32-arm64.apk",
+      "size": 162350781,
+      "sha256": "9be647b3ad35199cfca5292a38368938f71c31a2ab1fe80c5c75f26472077d7e"
+    }
+  ],
+  "windows": {
+    "arch": "x64",
+    "url": "https://github.com/roseforljh/SimpleNet-website/releases/download/v0.1.31/SimpleNet-0.1.31-x64.exe",
+    "size": 146509936,
+    "sha256": "9388e247af7e0bbf5119f23691534a4e046dffa766f08e5509a11874d653178a",
+    "version": "0.1.31",
+    "versionCode": 30,
+    "updateMode": "hard",
+    "minSupportedVersionCode": 30,
+    "publishedAt": "2026-12-15T04:14:34.625Z"
+  },
+  "publicationTag": "v0.1.31"
+}
