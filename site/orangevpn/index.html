@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fffbf1">
+  <meta name="description" content="OrangeVPN for iPhone. Pick a country or let the app choose. OrangeVPN checks that the internet works before showing Connected.">
+  <title>OrangeVPN — VPN for iPhone</title>
+  <link rel="icon" href="orange.svg">
+  <style>:root {
+  --ink: #153e34;
+  --muted: #52665a;
+  --paper: #fffbf1;
+  --orange: #da590e;
+  --line: #153e3421;
+  scroll-behavior: smooth;
+  scrollbar-color: #a7b8a1 var(--paper);
+  scrollbar-width: thin;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    16px/1.55 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+ol {
+  margin: 0;
+}
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+a:hover {
+  color: var(--orange);
+}
+:focus-visible {
+  outline: 3px solid #208666;
+  outline-offset: 5px;
+}
+svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wrap {
+  width: min(1190px, 88%);
+  margin: auto;
+}
+header,
+nav,
+.logo,
+.language button,
+.actions,
+.primary,
+footer,
+aside,
+.kicker,
+.country,
+.system,
+.phone strong,
+.signal {
+  display: flex;
+  align-items: center;
+}
+header {
+  height: 92px;
+  border-bottom: 1px solid var(--line);
+  gap: 50px;
+}
+nav {
+  gap: 38px;
+  margin-left: auto;
+  font-size: 15px;
+  font-weight: 600;
+}
+.logo {
+  gap: 9px;
+  font-size: 25px;
+  letter-spacing: -1.3px;
+  font-weight: 750;
+}
+.logo img {
+  margin-top: -4px;
+}
+.language {
+  position: relative;
+  z-index: 2;
+  font-size: 14px;
+  font-weight: 550;
+}
+.language button {
+  gap: 9px;
+  min-height: 44px;
+  white-space: nowrap;
+  transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+}
+.language > button {
+  border-radius: 24px;
+  padding: 0 14px;
+  background: #fffef9;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.language > button:hover,
+.language > button[aria-expanded="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 4px 14px #153e3420;
+}
+.language svg {
+  width: 18px;
+  height: 18px;
+}
+.language svg:last-child {
+  width: 15px;
+  transition: transform 0.2s;
+}
+.language [aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+#languages {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  width: 184px;
+  max-height: calc(100dvh - 90px);
+  overflow-y: auto;
+  background: #fffef9;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 16px 38px #223d291a, 0 3px 8px #223d290a;
+  padding: 7px;
+}
+#languages button {
+  width: 100%;
+  padding: 0 16px;
+  border-radius: 15px;
+  justify-content: space-between;
+  outline-offset: -3px;
+}
+#languages button:hover {
+  background: #f4f5eb;
+}
+#languages [aria-selected="true"] {
+  color: #a24106;
+  background: #ffefda;
+  font-weight: 700;
+}
+#languages [aria-selected="true"]::after {
+  content: "";
+  width: 6px;
+  height: 11px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.hero {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  align-items: center;
+  padding: 36px 0 58px;
+  min-height: calc(min(92svh, 920px) - 92px);
+}
+.intro {
+  padding-bottom: 22px;
+  position: relative;
+  z-index: 1;
+}
+.kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  gap: 12px;
+}
+.kicker span {
+  width: 9px;
+  height: 9px;
+  box-shadow: 0 0 0 5px #c7edce;
+  border-radius: 50%;
+  background: #119360;
+  margin-left: 4px;
+}
+.kicker i {
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.46;
+}
+h1,
+h2 {
+  letter-spacing: -0.065em;
+  line-height: 1.03;
+  font-weight: 700;
+}
+h1 {
+  font-size: clamp(60px, 7.45vw, 104px);
+  margin: 30px 0 28px;
+}
+em {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -0.067em;
+  color: var(--orange);
+}
+:lang(zh) h1 {
+  font-size: clamp(56px, 6.1vw, 84px);
+  line-height: 1.18;
+  letter-spacing: -0.055em;
+}
+:lang(zh) em {
+  font-family: inherit;
+  font-style: normal;
+  font-weight: 700;
+}
+:lang(ru) h1,
+:lang(es) h1 {
+  font-size: clamp(52px, 6vw, 83px);
+}
+p {
+  color: var(--muted);
+}
+.intro p {
+  max-width: 430px;
+  font-size: clamp(18px, 1.58vw, 21px);
+  line-height: 1.56;
+  text-wrap: pretty;
+}
+.actions {
+  gap: 28px;
+  margin: 36px 0 17px;
+  font-size: 16px;
+  font-weight: 600;
+  flex-wrap: wrap;
+}
+.primary {
+  background: var(--ink);
+  color: #fffdf4;
+  gap: 10px;
+  border-radius: 38px;
+  padding: 17px 25px;
+  font-weight: 650;
+  line-height: 1.5;
+  box-shadow: 0 5px 0 #0e402713;
+  transition:
+    background 0.25s,
+    transform 0.25s;
+  justify-content: center;
+}
+.primary:hover {
+  background: #206b53;
+  transform: translateY(-2px);
+  color: white;
+}
+.primary:active {
+  transform: scale(0.97);
+}
+small,
+.caption {
+  font-size: 13px;
+  color: #677266;
+}
+.scene {
+  position: relative;
+  aspect-ratio: 760/740;
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  width: 102%;
+  margin-left: -1%;
+}
+.grove {
+  width: 100%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.phone {
+  width: 38%;
+  aspect-ratio: 0.49;
+  background:
+    radial-gradient(ellipse 95% 68% at 96% 98%, #c7fbe7, transparent),
+    radial-gradient(ellipse at 0 0, #ffdbc0, transparent 60%), #fff8ee;
+  position: relative;
+  border: 5px solid #152421;
+  border-width: 1.05cqw;
+  border-radius: 7.1cqw;
+  box-shadow:
+    0 0 0 0.28cqw #afb2a7,
+    0 0 0 0.5cqw #e9e3d3,
+    0 0 0 0.68cqw #817c67,
+    0 4cqw 6cqw #61420d44,
+    0 1cqw 1.5cqw #543b1744;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 2.6cqw;
+  color: #4b2e24;
+  transform: rotate(6deg) translateY(-1.5cqw);
+  transition: transform 0.6s;
+}
+.system {
+  width: 81%;
+  height: 7%;
+  justify-content: space-between;
+  font-size: 1.72cqw;
+  line-height: 1;
+  color: #241e19;
+}
+.system i {
+  position: absolute;
+  width: 30%;
+  height: 4.2%;
+  border-radius: 20px;
+  background: #101311;
+  left: 35%;
+}
+.system svg {
+  width: 7.5cqw;
+  height: 2cqw;
+  stroke-width: 2.4;
+}
+.phone-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  margin: 10% 0 15%;
+}
+.phone strong {
+  font-size: 2.45cqw;
+  letter-spacing: -0.11cqw;
+  line-height: 1;
+  font-weight: 650;
+  gap: 0.07cqw;
+}
+.phone strong img {
+  width: 2.2cqw;
+  height: auto;
+  margin-top: -0.4cqw;
+}
+.phone-privacy {
+  position: absolute;
+  right: 1cqw;
+  padding: 1.1cqw;
+  color: rgb(122 92 69 / 60%);
+}
+.phone-privacy svg {
+  display: block;
+  width: 2.1cqw;
+  height: 2.1cqw;
+  stroke-width: 1.25;
+}
+.signal {
+  gap: 1cqw;
+  line-height: 1.5;
+  font-size: 2.66cqw;
+  font-weight: 500;
+  letter-spacing: -0.06cqw;
+}
+.signal:before {
+  content: "";
+  background: #c5c5bd;
+  width: 1.45cqw;
+  height: 1.45cqw;
+  border-radius: 50%;
+}
+#fruit {
+  display: block;
+  width: 66%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(#fff9f2, #ffefdc);
+  margin: 14% 0 16%;
+  box-shadow:
+    inset 0 0.3cqw 0.5cqw white,
+    inset -0.4cqw -0.7cqw 1.2cqw #ecba8970,
+    0 1.6cqw 2cqw #cb89453b;
+  transition: transform 0.3s;
+}
+#fruit:hover {
+  transform: scale(1.04);
+}
+#fruit:active {
+  transform: scale(0.93);
+}
+#fruit svg {
+  overflow: visible;
+  display: block;
+  width: 100%;
+  height: 100%;
+  stroke: none;
+}
+.wells {
+  fill: #f9ead9;
+  filter: drop-shadow(0 -1px 2px #dca577);
+}
+#fill rect {
+  transform: translateY(210px);
+  transition: transform 0.4s;
+}
+.sprout {
+  fill: #16c47a;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.busy #fill rect,
+.on #fill rect {
+  transform: translateY(0);
+  transition-duration: 1.25s;
+}
+.busy .signal:before {
+  background: #ffa029;
+}
+.on .signal:before {
+  background: #08bf78;
+}
+.on .sprout {
+  opacity: 1;
+}
+.on .phone,
+.busy .phone {
+  transform: translateY(-1.5cqw);
+}
+.hint {
+  font-size: 2.2cqw;
+  color: #785d44;
+}
+.country {
+  justify-content: space-between;
+  background: #fff5e9;
+  padding: 0 8%;
+  border: 1px solid #ffdeb8;
+  position: absolute;
+  bottom: 10%;
+  width: 72%;
+  height: 7.8%;
+  border-radius: 35px;
+  font-size: 1.8cqw;
+  gap: 1cqw;
+}
+.country b {
+  font-size: 2.9cqw;
+  margin-left: auto;
+  font-weight: 400;
+}
+.country svg {
+  width: 2.35cqw;
+  height: 2.35cqw;
+  color: #07b975;
+}
+.phone:after {
+  content: "";
+  height: 0.58cqw;
+  width: 34%;
+  background: #11201b;
+  position: absolute;
+  bottom: 1.6%;
+  border-radius: 8px;
+}
+.caption {
+  position: absolute;
+  bottom: 0;
+  text-align: center;
+}
+.guide {
+  background: #f3f4e7;
+  padding: 92px 0 86px;
+}
+h2 {
+  font-size: clamp(42px, 5vw, 68px);
+  margin: 23px 0 42px;
+}
+.guide ol {
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5%;
+  list-style: none;
+}
+.guide li {
+  border-top: 1px solid #bbccba;
+  padding-top: 23px;
+}
+.guide li b {
+  font:
+    italic 36px/1 Georgia,
+    serif;
+  color: var(--orange);
+}
+h3 {
+  font-size: clamp(21px, 2vw, 26px);
+  letter-spacing: -0.035em;
+  line-height: 1.3;
+  margin: 18px 0 10px;
+}
+.guide li p {
+  max-width: 350px;
+  line-height: 1.68;
+}
+aside {
+  gap: 30px;
+  background: #d8eed8;
+  border-radius: 30px;
+  padding: 38px 46px;
+  margin-top: 64px;
+  justify-content: space-between;
+}
+aside h3 {
+  margin-top: 0;
+}
+aside p {
+  max-width: 650px;
+}
+aside a {
+  flex: none;
+}
+footer {
+  padding: 30px 0 36px;
+  gap: 28px;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+footer > span {
+  margin-right: auto;
+}
+.policy {
+  max-width: 760px;
+  padding: 64px 0 86px;
+}
+.policy h1 {
+  font-size: clamp(44px, 6vw, 78px);
+  margin-top: 25px;
+  overflow-wrap: anywhere;
+}
+.policy h2 {
+  margin: 38px 0 10px;
+  font-size: 25px;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+}
+.policy p {
+  font-size: 18px;
+  line-height: 1.75;
+}
+.policy a {
+  display: inline-block;
+  color: var(--orange);
+  margin-top: 18px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  text-decoration: underline;
+}
+.policy + footer {
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 940px) {
+  .wrap {
+    width: 90%;
+  }
+  .actions {
+    gap: 18px;
+    font-size: 14px;
+  }
+  .primary {
+    padding: 14px 18px;
+  }
+  .hero {
+    grid-template-columns: 46% 54%;
+    min-height: 0;
+  }
+  .caption {
+    font-size: 12px;
+  }
+  .intro p {
+    font-size: 17px;
+  }
+  .guide {
+    padding: 66px 0;
+  }
+  .guide ol {
+    gap: 3%;
+  }
+  header {
+    gap: 26px;
+  }
+  nav {
+    gap: 22px;
+  }
+}
+@media (max-width: 760px) {
+  header {
+    height: 72px;
+    gap: 12px;
+  }
+  .logo {
+    font-size: 20px;
+    gap: 5px;
+    letter-spacing: -1px;
+  }
+  .logo img {
+    width: 24px;
+    height: 30px;
+  }
+  nav {
+    display: none;
+  }
+  .language {
+    margin-left: auto;
+    font-size: 13px;
+  }
+  .language > button {
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .hero {
+    display: block;
+    padding: 46px 0 40px;
+    text-align: center;
+  }
+  .intro {
+    padding: 0;
+  }
+  .intro p {
+    margin: auto;
+    max-width: 390px;
+  }
+  .kicker,
+  .actions {
+    justify-content: center;
+  }
+  .kicker {
+    font-size: 10px;
+    letter-spacing: 1.6px;
+  }
+  .hero h1 {
+    font-size: clamp(56px, 13vw, 74px);
+    margin: 20px 0;
+  }
+  .hero:lang(zh) h1,
+  .hero:lang(ru) h1,
+  .hero:lang(es) h1 {
+    font-size: clamp(40px, 10.6vw, 58px);
+  }
+  .actions {
+    margin: 24px 0 12px;
+  }
+  .scene {
+    width: min(100%, 535px);
+    margin: 12px auto 0;
+  }
+  .caption {
+    position: static;
+    grid-area: 1/1;
+    align-self: end;
+  }
+  .phone {
+    grid-area: 1/1;
+  }
+  .guide {
+    padding: 54px 0;
+  }
+  .guide .kicker {
+    justify-content: start;
+  }
+  .guide ol {
+    display: block;
+  }
+  .guide li {
+    margin-bottom: 28px;
+    padding: 22px 0 0 56px;
+    position: relative;
+  }
+  .guide li b {
+    position: absolute;
+    left: 0;
+    font-size: 30px;
+  }
+  .guide h3 {
+    margin-top: 0;
+  }
+  .guide li p {
+    max-width: none;
+  }
+  aside {
+    display: block;
+    padding: 28px;
+    margin-top: 38px;
+  }
+  aside .primary {
+    margin-top: 22px;
+    width: max-content;
+    max-width: 100%;
+  }
+  footer {
+    gap: 12px 22px;
+    font-size: 13px;
+  }
+  .policy {
+    padding: 42px 0;
+  }
+  .policy p {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+  *,
+  #fill rect,
+  .busy #fill rect,
+  .on #fill rect {
+    transition: none !important;
+  }
+}
+</style>
+  
+</head>
+<body>
+<header class="wrap"><a href="./" class="logo"><img src="orange.svg" width="33" height="38" alt="">OrangeVPN</a>
+  <nav><a href="#guide" data-t="how">How it works</a><a href="../orangevpn-privacy.html" data-t="privacy">Privacy</a></nav>
+  <div class="language">
+    <button aria-haspopup="listbox" aria-expanded="false" aria-controls="languages">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span>English</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+    </button>
+    <div id="languages" role="listbox" aria-label="Language" hidden></div>
+  </div>
+</header>
+<main>
+  <section class="hero wrap">
+    <div class="intro">
+      <div class="kicker"><span></span> ORANGEVPN <i></i> iOS 16+</div>
+      <h1><span data-t="title">Your VPN,</span><br><em data-t="accent">in one tap.</em></h1>
+      <p data-t="intro">Tap the orange. We check that your internet actually works before you see “Connected”.</p>
+      <div class="actions"><button class="primary" id="try"><svg viewBox="0 0 24 24"><path d="M12 3v9M6.5 5.8a8 8 0 1 0 11 0"/></svg><span data-t="try">Try the demo</span></button><a href="#guide"><span data-t="how">How it works</span> ↓</a></div>
+      <small data-t="preview">Preview for iPhone · Not yet on the App Store</small>
+    </div>
+    <div class="scene" id="demo">
+      <img src="grove.svg" alt="" class="grove" fetchpriority="high">
+      <div class="phone">
+        <div class="system"><b>9:41</b><i></i><svg viewBox="0 0 58 14"><path d="M1 11V9m4 2V7m4 4V5m4 6V3M19 5q6-6 12 0M21.5 8q3.5-3.5 7 0M24 11l1-1 1 1"/><rect x="36" y="2" width="18" height="9" rx="2"/><path d="M39 5h12v3H39zM57 6v1"/></svg></div>
+        <div class="phone-title">
+          <strong><img src="orange.svg" width="17" height="20" alt="O">rangeVPN</strong>
+          <a href="../orangevpn-privacy.html" class="phone-privacy" aria-labelledby="info-label">
+            <svg viewBox="0 0 24 24"><title id="info-label" data-t="policy">Privacy Policy</title><circle cx="12" cy="12" r="10.5"/><circle cx="12" cy="7.5" r="1.1" fill="currentColor" stroke="none"/><path d="M10 11h2v6m-2 0h4"/></svg>
+          </a>
+        </div>
+        <div class="signal" role="status"><span data-t="off">Not connected</span></div>
+        <button id="fruit" aria-label="Try the demo" aria-pressed="false">
+          <svg viewBox="-105 -105 210 210" aria-hidden="true">
+            <defs><path id="wedge" d="M-26-79Q0-88 26-79Q38-75 31-62L7-19Q0-7-7-19L-31-62Q-38-75-26-79Z"/><g id="six"><use href="#wedge"/><use href="#wedge" transform="rotate(60)"/><use href="#wedge" transform="rotate(120)"/><use href="#wedge" transform="rotate(180)"/><use href="#wedge" transform="rotate(240)"/><use href="#wedge" transform="rotate(300)"/></g>
+              <clipPath id="fill"><rect x="-100" y="-100" width="200" height="200"/></clipPath>
+              <linearGradient id="juice" x2="0" y2="1"><stop stop-color="#ffb646"/><stop offset="1" stop-color="#ff8f24"/></linearGradient>
+            </defs>
+            <use href="#six" class="wells"/><use href="#six" fill="url(#juice)" clip-path="url(#fill)"/>
+            <path class="sprout" d="M54-85Q34-88 37-108Q56-102 54-85M57-86Q65-108 86-104Q79-82 57-86"/>
+          </svg>
+        </button>
+        <span class="hint" data-t="tap">Tap to connect</span>
+        <div class="country"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span data-t="auto">Automatic</span><b>›</b></div>
+      </div>
+      <div class="caption"><span data-t="demo">Interactive preview · No real VPN connection</span></div>
+    </div>
+  </section>
+  <section class="guide" id="guide"><div class="wrap">
+    <div class="kicker"><span></span> ORANGEVPN <i></i> 01 — 03</div>
+    <h2 data-t="how">How it works</h2>
+    <ol>
+      <li><b>01</b><h3 data-t="one">Review your privacy</h3><p data-t="first">Read the policy before the first request. Choose “Not now” to stay offline.</p></li>
+      <li><b>02</b><h3 data-t="two">Tap the orange</h3><p data-t="second">Allow the VPN profile in iOS. Keep Automatic or choose a country from the list.</p></li>
+      <li><b>03</b><h3 data-t="three">Look for green</h3><p data-t="third">The green dot appears after connectivity checks pass. If the route stops working, OrangeVPN tries another one.</p></li>
+    </ol>
+    <aside><div><h3 data-t="control">You’re in control.</h3><p data-t="manage">Tap the info icon at the top right of the home screen to review the privacy policy, withdraw consent and stop the VPN.</p></div><a class="primary" href="../orangevpn-privacy.html"><span data-t="privacy">Privacy</span> ↗</a></aside>
+  </div></section>
+</main>
+<footer class="wrap"><span>© OrangeVPN</span><a href="mailto:kunzel19912004@gmail.com" data-t="support">Contact support</a><a href="../orangevpn-privacy.html" data-t="privacy">Privacy</a>
+  <a href="https://github.com/roseforljh/RayBox-rx/archive/fe2062424ac6d666ec5e06c15695f063d7a39bab.zip" rel="noreferrer"><bdi>RayBox-rx v0.0.6</bdi> · <span data-t="source">Core source</span> (ZIP)</a>
+  <a href="https://simplenet.0penwor1d.com/raybox-notices.txt" rel="noreferrer" data-t="licenses">Licenses</a>
+</footer>
+<script>const copy = {
+  "en": {
+    "language": "English",
+    "how": "How it works",
+    "privacy": "Privacy policy",
+    "title": "Your VPN,",
+    "accent": "in one tap.",
+    "intro": "Tap the orange. We check that your internet actually works before you see “Connected”.",
+    "try": "Try the demo",
+    "preview": "Preview for iPhone · Not yet on the App Store",
+    "demo": "Interactive preview · No real VPN connection",
+    "one": "Review your privacy",
+    "first": "Read the policy before the first request. Choose “Not now” to stay offline.",
+    "two": "Tap the orange",
+    "second": "Allow the VPN profile in iOS. Keep Automatic or choose a country from the list.",
+    "three": "Look for green",
+    "third": "The green dot appears after connectivity checks pass. If the route stops working, OrangeVPN tries another one.",
+    "control": "You’re in control.",
+    "manage": "Tap the info icon at the top right of the home screen to review the privacy policy, withdraw consent and stop the VPN.",
+    "support": "Contact support",
+    "end": "End demo",
+    "cancel": "Cancel demo",
+    "serviceHead": "Data needed to provide the service",
+    "trafficHead": "Network traffic and DNS",
+    "sharingHead": "Data sharing",
+    "retentionHead": "Storage and retention",
+    "rightsHead": "Your choices and deletion requests",
+    "scope": "This policy covers OrangeVPN for iOS distributed through the App Store, not internal test builds or the SimpleNet website.",
+    "rights": "Tap the info icon at the top right of the home screen to review the privacy policy, withdraw consent and stop the VPN. This does not erase server records. To request access or deletion, email us with the installation ID shown in the app’s Privacy Policy before uninstalling. Never send a password or private key.",
+    "off": "Not connected",
+    "busy": "Connecting",
+    "on": "Connected",
+    "tap": "Tap to connect",
+    "stop": "Tap to disconnect",
+    "abort": "Tap to cancel",
+    "auto": "Automatic",
+    "service": "OrangeVPN uses a random installation ID, a public key, your IP address, approximate region, network type, app version and request times to verify access, deliver routes and check for updates. The app also sends our own servers a record of app opens and connections (result, duration, route used and error type) with your device model, iOS version and language. We use it to fix problems, improve routes and count users. It never includes the sites you visit. Where available, SIM region, carrier and time zone are checked on your device.",
+    "traffic": "The VPN processes destinations, DNS queries and traffic to route connections. Private networks and selected Russian sites connect directly. Tunnel DNS uses Cloudflare. Connectivity checks contact Cloudflare and Google (gstatic) without an installation ID. These endpoints see the request and its source IP.",
+    "sharing": "We do not sell your data, use it for anything other than running and improving this service, or disclose it to third parties. The App Store build has no advertising, third-party analytics or browsing history reports. Apple independently controls optional usage sharing in iOS.",
+    "retention": "Credentials and routes are cached locally. Server route batches, which may include your IP, are cleared after 8 days. Request, app open and connection records are kept for 30 days by default. Registration records and device details (model, iOS version, language, region and latest IP) have no automatic deletion date.",
+    "source": "Core source",
+    "licenses": "Licenses",
+    "policy": "Privacy Policy"
+  },
+  "zh-Hans": {
+    "language": "简体中文",
+    "how": "使用指南",
+    "privacy": "隐私政策",
+    "title": "轻点橙子，",
+    "accent": "一键连接。",
+    "intro": "线路选好后，OrangeVPN 会先验证网络。确认能上网，才显示“已连接”。",
+    "try": "体验连接",
+    "preview": "iPhone 预览版 · 暂未在 App Store 上架",
+    "demo": "交互演示 · 不会真的开启 VPN",
+    "one": "先了解隐私",
+    "first": "第一次打开，先看数据如何使用。选“暂不同意”，应用不会发起连接。",
+    "two": "轻点橙子",
+    "second": "按 iOS 提示允许添加 VPN 配置。可以用“自动选择”，也可以点底部列表选国家。",
+    "three": "等绿点亮起",
+    "third": "通过连通性检查，绿点才会亮起。线路失效后，应用会自动尝试其他线路。",
+    "control": "随时可以改变主意。",
+    "manage": "点首页右上角的信息图标，可查看隐私政策、撤回同意并停止 VPN。",
+    "support": "联系支持",
+    "end": "结束演示",
+    "cancel": "取消演示",
+    "serviceHead": "提供服务需要的数据",
+    "trafficHead": "网络流量与 DNS",
+    "sharingHead": "数据共享",
+    "retentionHead": "存储与保留时间",
+    "rightsHead": "撤回同意与申请删除",
+    "scope": "本政策适用于通过 App Store 分发的 OrangeVPN iOS 版，不适用于内部测试版或 SimpleNet 网站。",
+    "rights": "点首页右上角的信息图标，可查看隐私政策、撤回同意并停止 VPN。这不会自动删除服务器记录。如需查阅或删除数据，请在卸载前将应用内隐私政策页显示的安装 ID 发到下方邮箱。请勿发送密码或私钥。",
+    "off": "未连接",
+    "busy": "连接中",
+    "on": "已连接",
+    "tap": "轻触开启",
+    "stop": "轻触断开",
+    "abort": "轻触取消",
+    "auto": "自动选择",
+    "service": "OrangeVPN 使用随机安装 ID、公钥、IP 地址、大致地区、网络类型、应用版本和请求时间，核验服务资格、分配线路并检查更新。App 还会向我们的服务器发送打开和连接记录，包括结果、时长、所用线路、错误类型，以及机型、系统版本和语言，用于排查故障、改进线路和统计使用人数，不含您访问的网站。设备在本机检查可用的 SIM 卡地区、运营商和时区信息。",
+    "traffic": "VPN 为转发流量处理目标地址、DNS 查询和数据包。局域网和部分俄罗斯网站直连。隧道 DNS 使用 Cloudflare。连通性检测会访问 Cloudflare 和 Google（gstatic），不携带安装 ID；对方可看到请求和来源 IP。",
+    "sharing": "我们不出售用户数据，不将其用于提供和改进本服务以外的目的，也不向第三方披露用户数据。商店版没有广告和第三方统计，不上报浏览记录。iOS 的可选使用数据共享由 Apple 独立管理。",
+    "retention": "凭据和线路缓存在本机。服务器上的线路批次可能包含 IP，8 天后清理；请求、打开和连接记录默认保留 30 天。注册记录和设备信息（机型、系统、语言、地区和最近 IP）没有自动删除期限。",
+    "source": "内核源码",
+    "licenses": "开源许可",
+    "policy": "隐私政策"
+  },
+  "zh-Hant": {
+    "language": "繁體中文",
+    "how": "使用指南",
+    "privacy": "隱私權政策",
+    "title": "輕點橙子，",
+    "accent": "一鍵連線。",
+    "intro": "選好線路後，OrangeVPN 會先測試網路。確認可以上網，才會顯示「已連線」。",
+    "try": "體驗連線",
+    "preview": "iPhone 預覽版 · 尚未在 App Store 上架",
+    "demo": "互動示範 · 不會真的啟用 VPN",
+    "one": "先了解隱私權",
+    "first": "首次開啟時，先查看資料如何使用。選擇「暫不同意」，App 不會發起連線。",
+    "two": "輕點橙子",
+    "second": "依 iOS 提示允許新增 VPN 設定。可用「自動選擇」，也能點底部清單選擇國家。",
+    "three": "等綠點亮起",
+    "third": "通過連線測試，綠點才會亮起。線路失效時會自動嘗試其他線路。",
+    "control": "隨時可以改變心意。",
+    "manage": "點選首頁右上角的資訊圖示，即可查看隱私權政策、撤回同意並停止 VPN。",
+    "support": "聯絡支援",
+    "end": "結束示範",
+    "cancel": "取消示範",
+    "serviceHead": "提供服務所需的資料",
+    "trafficHead": "網路流量與 DNS",
+    "sharingHead": "資料共享",
+    "retentionHead": "儲存與保留期限",
+    "rightsHead": "撤回同意與申請刪除",
+    "scope": "本政策適用於透過 App Store 發布的 OrangeVPN iOS 版，不適用於內部測試版或 SimpleNet 網站。",
+    "rights": "點選首頁右上角的資訊圖示，即可查看隱私權政策、撤回同意並停止 VPN。這不會自動刪除伺服器紀錄。如需查閱或刪除資料，請在解除安裝前將 App 內隱私權政策頁顯示的安裝 ID 寄到下方信箱。請勿傳送密碼或私鑰。",
+    "off": "未連線",
+    "busy": "連線中",
+    "on": "已連線",
+    "tap": "輕觸開啟",
+    "stop": "輕觸中斷",
+    "abort": "輕觸取消",
+    "auto": "自動選擇",
+    "service": "OrangeVPN 使用隨機安裝 ID、公鑰、IP 位址、大致地區、網路類型、App 版本及請求時間，驗證服務資格、分配線路及檢查更新。App 也會向我們的伺服器傳送開啟和連線紀錄，包括結果、時長、所用線路、錯誤類型，以及機型、系統版本和語言，用於排查故障、改善線路和統計使用人數，不含您造訪的網站。裝置會在本機檢查可用的 SIM 卡地區、電信業者和時區資訊。",
+    "traffic": "VPN 為轉送流量而處理目的位址、DNS 查詢和封包。區域網路及部分俄羅斯網站會直接連線。通道 DNS 使用 Cloudflare。連線測試會存取 Cloudflare 和 Google（gstatic），不附安裝 ID；對方可看到請求及來源 IP。",
+    "sharing": "我們不出售使用者資料、不將其用於提供和改善本服務以外的目的，也不向第三方揭露使用者資料。商店版沒有廣告及第三方統計，不回報瀏覽紀錄。iOS 的選用使用資料共享由 Apple 獨立管理。",
+    "retention": "憑證與線路快取於本機。伺服器的線路批次可能包含 IP，8 天後清除；請求、開啟和連線紀錄預設保留 30 天。註冊紀錄和裝置資訊（機型、系統、語言、地區和最近 IP）沒有自動刪除期限。",
+    "source": "核心原始碼",
+    "licenses": "開源授權",
+    "policy": "隱私權政策"
+  },
+  "ru": {
+    "language": "Русский",
+    "how": "Как это работает",
+    "privacy": "Конфиденциальность",
+    "title": "Ваш VPN",
+    "accent": "в одно касание.",
+    "intro": "Коснитесь апельсина. Статус «Подключено» появится только после проверки доступа в интернет.",
+    "try": "Попробовать",
+    "preview": "Версия для iPhone · Пока недоступно в App Store",
+    "demo": "Демонстрация без реального подключения к VPN",
+    "one": "Изучите условия",
+    "first": "Сначала прочтите политику. Нажмите «Не сейчас», чтобы остаться вне сети.",
+    "two": "Коснитесь апельсина",
+    "second": "Разрешите добавление профиля VPN в iOS. Оставьте автоматический выбор или укажите страну в списке.",
+    "three": "Дождитесь зелёной точки",
+    "third": "Она появится после проверки доступа в интернет. Если маршрут перестанет работать, приложение попробует другой.",
+    "control": "Решение за вами.",
+    "manage": "Чтобы открыть политику конфиденциальности, отозвать согласие и отключить VPN, нажмите значок информации в правом верхнем углу главного экрана.",
+    "support": "Поддержка",
+    "end": "Завершить",
+    "cancel": "Отменить",
+    "serviceHead": "Какие данные нужны сервису",
+    "trafficHead": "Трафик и DNS",
+    "sharingHead": "Передача данных",
+    "retentionHead": "Сроки хранения",
+    "rightsHead": "Отзыв согласия и удаление данных",
+    "scope": "Политика касается версии OrangeVPN для iOS из App Store. Она не распространяется на внутренние тестовые сборки и сайт SimpleNet.",
+    "rights": "Чтобы открыть политику конфиденциальности, отозвать согласие и отключить VPN, нажмите значок информации в правом верхнем углу главного экрана. Данные на сервере сохранятся. Для доступа к ним или их удаления напишите нам до удаления приложения. Укажите ID установки со страницы политики в приложении. Не отправляйте пароли и закрытые ключи.",
+    "off": "Не подключено",
+    "busy": "Подключение",
+    "on": "Подключено",
+    "tap": "Нажмите для подключения",
+    "stop": "Нажмите для отключения",
+    "abort": "Нажмите для отмены",
+    "auto": "Автоматически",
+    "service": "OrangeVPN использует случайный ID установки, открытый ключ, IP-адрес, примерный регион, тип сети, версию приложения и время запросов для проверки доступа, подбора маршрутов и проверки обновлений. Приложение также отправляет на наши серверы записи о запусках и подключениях (результат, длительность, маршрут и тип ошибки), модель устройства, версию iOS и язык. Это нужно, чтобы устранять сбои, улучшать маршруты и считать число пользователей. Посещённые сайты не передаются. Регион SIM-карты, оператор и часовой пояс проверяются на устройстве, если доступны.",
+    "traffic": "Для маршрутизации VPN обрабатывает адреса назначения, DNS-запросы и трафик. Локальные сети и некоторые российские сайты доступны напрямую. DNS в туннеле работает через Cloudflare. Проверки связи обращаются к Cloudflare и Google (gstatic) без ID установки. Эти службы видят запрос и исходный IP-адрес.",
+    "sharing": "Мы не продаём данные, используем их только для работы и улучшения сервиса и не раскрываем третьим лицам. В версии из App Store нет рекламы, сторонней аналитики и отправки истории посещений. Добровольной передачей статистики iOS управляет Apple.",
+    "retention": "Ключи и маршруты хранятся на устройстве. Пакеты маршрутов на сервере могут содержать IP и удаляются через 8 дней. Записи запросов, запусков и подключений по умолчанию хранятся 30 дней. Регистрационные записи и сведения об устройстве (модель, версия iOS, язык, регион и последний IP) автоматически не удаляются.",
+    "source": "Исходный код ядра",
+    "licenses": "Лицензии",
+    "policy": "Политика конфиденциальности"
+  },
+  "es": {
+    "language": "Español",
+    "how": "Cómo funciona",
+    "privacy": "Privacidad",
+    "title": "Tu VPN,",
+    "accent": "en un toque.",
+    "intro": "Toca la naranja. Verificamos el acceso a internet antes de mostrar «Conectado».",
+    "try": "Probar la demo",
+    "preview": "Vista previa para iPhone · Aún no disponible en el App Store",
+    "demo": "Demo interactiva · No se establece una conexión VPN",
+    "one": "Revisa tu privacidad",
+    "first": "Lee la política antes de la primera solicitud. Elige «Ahora no» para quedarte sin conexión.",
+    "two": "Toca la naranja",
+    "second": "Permite el perfil VPN en iOS. Usa la selección automática o elige un país en la lista.",
+    "three": "Espera el punto verde",
+    "third": "Aparece cuando se confirma el acceso a internet. Si la ruta falla, OrangeVPN prueba otra.",
+    "control": "Tú decides.",
+    "manage": "Toca el icono de información en la esquina superior derecha de la pantalla principal para ver la política de privacidad, retirar tu consentimiento y detener la VPN.",
+    "support": "Soporte",
+    "end": "Finalizar demo",
+    "cancel": "Cancelar demo",
+    "serviceHead": "Datos necesarios para el servicio",
+    "trafficHead": "Tráfico de red y DNS",
+    "sharingHead": "Uso compartido de datos",
+    "retentionHead": "Almacenamiento y conservación",
+    "rightsHead": "Tus opciones y la eliminación de datos",
+    "scope": "Esta política cubre OrangeVPN para iOS distribuida por el App Store, no las versiones de prueba internas ni el sitio web de SimpleNet.",
+    "rights": "Toca el icono de información en la esquina superior derecha de la pantalla principal para ver la política de privacidad, retirar tu consentimiento y detener la VPN. Esto no borra los registros del servidor. Para acceder a tus datos o eliminarlos, envíanos el ID de instalación que figura en la política de la app antes de desinstalarla. No envíes contraseñas ni claves privadas.",
+    "off": "Sin conexión",
+    "busy": "Conectando",
+    "on": "Conectado",
+    "tap": "Toca para conectar",
+    "stop": "Toca para desconectar",
+    "abort": "Toca para cancelar",
+    "auto": "Automático",
+    "service": "OrangeVPN usa un ID de instalación aleatorio, una clave pública, la dirección IP, la región aproximada, el tipo de red, la versión de la app y la hora de las solicitudes para verificar el acceso, asignar rutas y buscar actualizaciones. La app también envía a nuestros servidores un registro de aperturas y conexiones (resultado, duración, ruta usada y tipo de error) con el modelo del dispositivo, la versión de iOS y el idioma. Lo usamos para resolver fallos, mejorar las rutas y contar usuarios. Nunca incluye los sitios que visitas. La región de la SIM, el operador y la zona horaria se comprueban en el dispositivo cuando están disponibles.",
+    "traffic": "La VPN procesa destinos, consultas DNS y tráfico para enrutar las conexiones. Las redes privadas y algunos sitios rusos se conectan directamente. El DNS del túnel usa Cloudflare. Las pruebas de conexión acceden a Cloudflare y Google (gstatic) sin el ID de instalación. Estos servicios ven la solicitud y la IP de origen.",
+    "sharing": "No vendemos datos, solo los usamos para prestar y mejorar este servicio y no los divulgamos a terceros. La versión del App Store no incluye anuncios ni analítica de terceros y no envía el historial de navegación. Apple gestiona por separado el envío opcional de estadísticas de iOS.",
+    "retention": "Las credenciales y las rutas se guardan en el dispositivo. Los lotes de rutas del servidor pueden incluir la IP y se eliminan tras 8 días. Las solicitudes, aperturas y conexiones se conservan por defecto 30 días. Los registros de instalación y los datos del dispositivo (modelo, versión de iOS, idioma, región e IP más reciente) no se eliminan automáticamente.",
+    "source": "Código del núcleo",
+    "licenses": "Licencias",
+    "policy": "Política de privacidad"
+  }
+};
+
+const picker = document.querySelector('.language');
+const trigger = picker.querySelector('button');
+const menu = document.getElementById('languages');
+const demo = document.getElementById('demo');
+const fruit = document.getElementById('fruit');
+const action = document.getElementById('try');
+const chosen = new URLSearchParams(location.search).get('lang');
+const locale = navigator.language;
+const preferred = /^zh/i.test(locale) ? (/Hant|TW|HK|MO/i.test(locale) ? 'zh-Hant' : 'zh-Hans') : locale.split('-')[0];
+let state = 'off', timer;
+function renderDemo() {
+  const text = copy[document.documentElement.lang];
+  demo.className = 'scene ' + state;
+  const label = text[{off:'try', busy:'cancel', on:'end'}[state]];
+  document.querySelector('.signal span').textContent = text[state];
+  document.querySelector('.hint').textContent = text[{off:'tap', busy:'abort', on:'stop'}[state]];
+  action.querySelector('span').textContent = label;
+  fruit.setAttribute('aria-label', label);
+  fruit.setAttribute('aria-pressed', state !== 'off');
+}
+function translate(lang) {
+  trigger.querySelector('span').textContent = copy[lang].language;
+  for (const option of menu.children) option.setAttribute('aria-selected', option.lang === lang);
+  document.documentElement.lang = lang;
+  document.title = 'OrangeVPN · ' + (demo ? 'iPhone' : copy[lang].policy);
+  document.querySelectorAll('[data-t]').forEach(el => el.textContent = copy[lang][el.dataset.t]);
+  for (const link of document.links) {
+    if (link.origin !== location.origin || link.getAttribute('href').startsWith('#')) continue;
+    const url = new URL(link.href);
+    url.searchParams.set('lang', lang);
+    link.href = url.href;
+  }
+  if (demo) renderDemo();
+}
+function showLanguages(open) {
+  menu.hidden = !open;
+  trigger.setAttribute('aria-expanded', open);
+  if (open) menu.querySelector('[aria-selected="true"]').focus();
+}
+for (const lang of Object.keys(copy)) {
+  const option = document.createElement('button');
+  option.lang = lang;
+  option.textContent = copy[lang].language;
+  option.setAttribute('role', 'option');
+  option.tabIndex = -1;
+  option.onclick = () => {
+    showLanguages(false);
+    trigger.focus();
+    translate(lang);
+    const url = new URL(location.href);
+    url.searchParams.set('lang', lang);
+    history.replaceState(null, '', url);
+  };
+  menu.append(option);
+}
+trigger.onclick = () => showLanguages(menu.hidden);
+picker.onkeydown = event => {
+  const {key, target} = event;
+  if (key === 'Enter' || key === ' ') {
+    event.preventDefault();
+    if (!event.repeat) target.click();
+  } else if ((key === 'Tab' || key === 'Escape') && !menu.hidden) {
+    showLanguages(false);
+    trigger.focus();
+  } else if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(key)) {
+    event.preventDefault();
+    if (menu.hidden) showLanguages(true);
+    else if (key === 'Home') menu.firstElementChild.focus();
+    else if (key === 'End') menu.lastElementChild.focus();
+    else if (key === 'ArrowDown') (target.nextElementSibling || menu.firstElementChild).focus();
+    else (target.previousElementSibling || menu.lastElementChild).focus();
+  }
+};
+for (const type of ['pointerdown', 'focusin']) {
+  document.addEventListener(type, event => {
+    if (!menu.hidden && !picker.contains(event.target)) showLanguages(false);
+  });
+}
+translate(Object.hasOwn(copy, chosen) ? chosen : Object.hasOwn(copy, preferred) ? preferred : 'en');
+if (demo) {
+  action.onclick = fruit.onclick = () => {
+    if (matchMedia('(max-width:760px)').matches) demo.scrollIntoView({block:'center'});
+    clearTimeout(timer);
+    state = state === 'off' ? 'busy' : 'off';
+    renderDemo();
+    if (state === 'busy') timer = setTimeout(() => { state = 'on'; renderDemo(); }, 1350);
+  };
+}
+</script>
+</body>
+</html>
