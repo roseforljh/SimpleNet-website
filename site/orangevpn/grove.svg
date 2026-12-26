@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 740" fill="none">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffad55"/><stop offset=".54" stop-color="#ffd695"/><stop offset="1" stop-color="#ffefca"/></linearGradient>
+  <linearGradient id="hills" x2=".4" y2="1"><stop stop-color="#9addaa"/><stop offset="1" stop-color="#26ae86"/></linearGradient>
+  <linearGradient id="near" x2=".9" y2=".5"><stop stop-color="#036858"/><stop offset="1" stop-color="#0ba87c"/></linearGradient>
+  <linearGradient id="peel" x2=".8" y2="1"><stop stop-color="#ffce50"/><stop offset=".6" stop-color="#ff8916"/><stop offset="1" stop-color="#f6580f"/></linearGradient>
+  <linearGradient id="green" x2=".6" y2=".8"><stop stop-color="#51db83"/><stop offset="1" stop-color="#00845e"/></linearGradient>
+  <clipPath id="round"><circle cx="378" cy="364" r="291"/></clipPath>
+  <g id="leaf"><path fill="url(#green)" d="M0 0Q-4-58 77-61Q80-8 0 0"/><path fill="#086a50" opacity=".4" d="M0 0Q28-38 77-61Q69-3 0 0"/><path stroke="#cfff9e" stroke-opacity=".54" stroke-width="1.6" d="M0 0Q27-37 68-55"/></g>
+  <g id="fruit"><circle r="54" fill="url(#peel)"/><path stroke="#ffdd91" stroke-width="6" stroke-linecap="round" d="M-40-9q4-16 20-24"/><use href="#leaf" transform="translate(0 -46) rotate(26) scale(.72)"/><use href="#leaf" transform="translate(0 -46) rotate(-73) scale(.49)"/></g>
+  <g id="cloud" fill="#fff8e7"><path d="M0 0C3-17 24-21 42-15C54-55 103-61 120-22C148-31 171-20 176 0Z"/><rect y="9" x="31" width="73" height="5" rx="2.5"/></g>
+  <g id="glint"><path fill="#ff8d24" d="M0-19Q1 0 15 0Q1 0 0 19Q-1 0-15 0Q-1 0 0-19"/></g>
+ </defs>
+ <circle cx="378" cy="364" r="314" stroke="#edac63" stroke-opacity=".4" stroke-dasharray="3 8"/>
+ <g clip-path="url(#round)">
+  <circle cx="378" cy="364" r="291" fill="url(#sky)"/>
+  <circle cx="563" cy="255" r="75" fill="#fff2bc"/>
+  <path d="M-10 492Q70 345 203 393T500 390Q639 288 749 341V699H-10" fill="#fde9b5"/>
+  <path d="M-10 418Q105 314 342 457C475 529 603 388 760 369V700H-10" fill="#bce9b7"/>
+  <path d="M-10 430Q200 526 388 457C524 397 618 494 771 387V700H-10" fill="url(#hills)"/>
+  <path d="M-10 438Q238 522 323 573C510 592 557 457 768 478V700H-10" fill="url(#near)"/>
+  <path d="M530 560Q615 520 734 504M499 577Q627 524 751 526M542 579Q670 541 755 550M30 489Q103 471 231 552M33 505Q118 492 228 566M60 520Q106 512 214 574" stroke="#d9ffc3" stroke-opacity=".32" stroke-width="3"/>
+  <use href="#cloud" transform="translate(527 312) scale(.58)"/>
+ </g>
+ <use href="#cloud" transform="translate(36 285)"/><use href="#cloud" transform="translate(611 375) scale(.68)"/>
+ <g stroke="#7b4828" stroke-width="3" stroke-linecap="round"><path d="M163 198q11-5 15 5q6-12 18-10M131 219q8-3 12 4q4-7 10-8M600 160q11-6 19 4q5-12 17-13"/></g>
+ <use href="#leaf" transform="translate(124 507) rotate(-87) scale(1.16)"/><use href="#leaf" transform="translate(138 515) rotate(-26) scale(.78)"/>
+ <use href="#fruit" transform="translate(162 560) rotate(-17) scale(1.28)"/><use href="#fruit" transform="translate(73 578) rotate(-45) scale(.64)"/>
+ <use href="#leaf" transform="translate(156 612) rotate(38) scale(.98)"/>
+ <use href="#leaf" transform="translate(590 541) rotate(-21) scale(1.02)"/><use href="#leaf" transform="translate(595 541) rotate(26) scale(1.2)"/>
+ <use href="#fruit" transform="translate(637 235) rotate(20) scale(.65)"/>
+ <use href="#glint" transform="translate(189 93)"/><use href="#glint" transform="translate(148 129) scale(.6)"/><use href="#glint" transform="translate(685 417) scale(.86)"/>
+ <circle cx="82" cy="364" r="6" fill="#ffae36"/><circle cx="569" cy="102" r="6" fill="#1db880"/>
+</svg>
